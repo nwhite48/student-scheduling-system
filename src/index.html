@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- Author: Nathanael White -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Scheduling System</title>
+</head>
+
+<body>
+
+    <h1>Student Scheduling System</h1>
+
+    <p>Welcome!</p>
+
+    <!-- Main menu buttons -->
+    <div>
+        <button onclick="addClass()">Add Class</button>
+        <br><br>
+
+        <button onclick="addWorkTime()">Add Work Time</button>
+        <br><br>
+
+        <button onclick="addActivity()">Add Activity</button>
+        <br><br>
+
+        <button onclick="selectStudyTime()">Select Study Time</button>
+        <br><br>
+
+        <button onclick="viewSchedule()">View Schedule</button>
+        <br><br>
+
+        <button onclick="editItem()">Edit Item</button>
+        <br><br>
+
+        <button onclick="deleteItem()">Delete Item</button>
+    </div>
+
+    <!-- Form that allows the user to add items -->
+    <div id="itemForm" style="display: none;">
+
+        <h2 id="formTitle">Add Item</h2>
+
+        <label>Item Name:</label>
+        <input type="text" id="itemName">
+        <br><br>
+
+        <label>Day:</label>
+        <select id="itemDay">
+            <option value="Sunday">Sunday</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+        </select>
+        <br><br>
+
+        <label>Start Time:</label>
+        <input type="time" id="itemStart">
+        <br><br>
+
+        <label>End Time:</label>
+        <input type="time" id="itemEnd">
+        <br><br>
+
+        <button onclick="saveItem()">Save Item</button>
+        <button onclick="closeItemForm()">Cancel</button>
+
+    </div>
+
+    <!-- Form that allows the user to select a study time -->
+    <div id="studyForm" style="display: none;">
+
+        <h2>Select Study Time</h2>
+
+        <label>Select a Day:</label>
+
+        <select id="studyDay" onchange="showAvailableTimes()">
+            <option value="">Choose a day</option>
+            <option value="Sunday">Sunday</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+        </select>
+
+        <br><br>
+
+        <h3>Available Study Times</h3>
+
+        <div id="availableTimes">
+            Select a day to see available times.
+        </div>
+
+        <br>
+
+        <button onclick="closeStudyForm()">Back to Menu</button>
+
+    </div>
+
+    <!-- Views the schedule -->
+    <div id="scheduleView" style="display: none;">
+
+        <h2>Weekly Schedule</h2>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Sunday</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                    <th>Saturday</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td id="Sunday"></td>
+                    <td id="Monday"></td>
+                    <td id="Tuesday"></td>
+                    <td id="Wednesday"></td>
+                    <td id="Thursday"></td>
+                    <td id="Friday"></td>
+                    <td id="Saturday"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <br>
+
+        <button onclick="closeSchedule()">Back to Menu</button>
+
+    </div>
+
+    <!-- Form that allows the user to edit or delete items -->
+    <div id="manageView" style="display: none;">
+
+        <h2 id="manageTitle">Manage Schedule Items</h2>
+
+        <label>Select an Item:</label>
+
+        <select id="manageItemSelect" onchange="loadSelectedItem()">
+            <option value="">Choose an item</option>
+        </select>
+
+        <br><br>
+
+        <div id="deleteFields" style="display: none;">
+            <button onclick="deleteSelectedItem()">Delete Selected Item</button>
+        </div>
+
+        <br>
+
+        <button onclick="closeManageView()">Back to Menu</button>
+
+    </div>
+
+    <p id="message"></p>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
